@@ -1,0 +1,12 @@
+[Unit]
+Description=Run Hermes auto-backup + graph rebuild
+
+[Timer]
+# Run daily at 2 AM UTC
+OnCalendar=0 2 * * *
+# Also run every hour as a minimum
+OnUnitActiveSec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

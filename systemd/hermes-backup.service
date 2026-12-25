@@ -1,0 +1,6 @@
+[Unit]
+Description=Her Hermes Agent full backup
+
+[Service]
+Type=oneshot
+ExecStart=${HERMES_HOME:-$HOME/.hermes}/scripts/backup.sh hermes-daily-backup

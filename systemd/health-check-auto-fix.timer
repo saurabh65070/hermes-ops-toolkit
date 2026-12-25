@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Auto-Fix Health Check Daily
+
+[Timer]
+# Use interval-based scheduling
+OnBootSec=2min
+OnUnitActiveSec=24h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

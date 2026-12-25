@@ -1,0 +1,14 @@
+[Unit]
+Description=Health Check
+After=network.target
+
+[Service]
+Type=oneshot
+# Run health check and send notification
+ExecStart=/bin/bash ${HERMES_HOME:-$HOME/.hermes}/scripts/health-check-with-notify.sh
+User=ubuntu
+StandardOutput=append:${HERMES_HOME:-$HOME/.hermes}/logs/health-check.log
+StandardError=append:${HERMES_HOME:-$HOME/.hermes}/logs/health-check.log
+
+[Install]
+WantedBy=timers.target

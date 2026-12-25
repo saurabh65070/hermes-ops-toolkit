@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Health + Lint for The Automation Team
+After=network.target
+
+[Timer]
+# Run daily at 09:00 IST (03:30 UTC)
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

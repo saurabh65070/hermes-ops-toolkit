@@ -1,0 +1,17 @@
+[Unit]
+Description=Backup + Dropbox Sync + Graph Rebuild
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash ${HERMES_HOME:-$HOME/.hermes}/scripts/backup-to-dropbox.sh
+User=ubuntu
+StandardOutput=append:${HERMES_HOME:-$HOME/.hermes}/logs/backup.log
+StandardError=append:${HERMES_HOME:-$HOME/.hermes}/logs/backup.log
+
+# Run after backup completes
+# Note: Can't easily add notification here as it's a service file
+# Notifications will be triggered by the script
+
+[Install]
+WantedBy=timers.target

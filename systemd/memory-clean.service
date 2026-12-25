@@ -1,0 +1,6 @@
+[Unit]
+Description=Memory Clean
+[Service]
+Type=oneshot
+ExecStart=/bin/bash ${HERMES_HOME:-$HOME/.hermes}/scripts/memory-clean.sh
+User=ubuntu

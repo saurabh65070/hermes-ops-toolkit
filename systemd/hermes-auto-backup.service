@@ -1,0 +1,8 @@
+[Unit]
+Description=Dual Action: Graph rebuild + Backup
+
+[Service]
+Type=oneshot
+ExecStart=${HERMES_HOME:-$HOME/.hermes}/scripts/auto-backup.sh
+StandardOutput=file:${HERMES_HOME:-$HOME/.hermes}/logs/auto-backup.log
+StandardError=file:${HERMES_HOME:-$HOME/.hermes}/logs/auto-backup-err.log

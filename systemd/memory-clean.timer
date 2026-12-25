@@ -1,0 +1,7 @@
+[Unit]
+Description=Memory Clean (Monthly, 1st 1 AM IST)
+[Timer]
+OnCalendar=Mon *-*-* 01:01:00
+Persistent=true
+[Install]
+WantedBy=timers.target

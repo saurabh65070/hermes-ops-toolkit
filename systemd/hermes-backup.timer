@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic backup of Hermes Agent and Workspace
+After=network.target
+
+[Timer]
+# Run daily at 2 AM UTC
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

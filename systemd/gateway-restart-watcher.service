@@ -1,0 +1,17 @@
+[Unit]
+Description=Gateway Restart Watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=${HERMES_HOME:-$HOME/.hermes}/scripts/gateway-restart-watcher.sh
+Restart=always
+RestartSec=5
+User=ubuntu
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=gateway-restart-watcher
+
+[Install]
+WantedBy=default.target

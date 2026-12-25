@@ -1,0 +1,14 @@
+[Unit]
+Description=Error Alert Monitor
+After=network.target
+
+[Service]
+Type=oneshot
+# Notify only on errors
+ExecStart=/bin/bash ${HERMES_HOME:-$HOME/.hermes}/scripts/error-monitor.sh
+User=ubuntu
+StandardOutput=append:${HERMES_HOME:-$HOME/.hermes}/logs/error-monitor.log
+StandardError=append:${HERMES_HOME:-$HOME/.hermes}/logs/error-monitor.log
+
+[Install]
+WantedBy=timers.target

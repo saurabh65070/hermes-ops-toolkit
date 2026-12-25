@@ -1,0 +1,13 @@
+[Unit]
+Description=Daily Health + Lint for The Automation Team
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash ${HERMES_HOME:-$HOME/.hermes}/scripts/daily-health-lint.sh
+User=ubuntu
+StandardOutput=append:${HERMES_HOME:-$HOME/.hermes}/logs/daily-health-lint.log
+StandardError=append:${HERMES_HOME:-$HOME/.hermes}/logs/daily-health-lint.log
+
+[Install]
+WantedBy=timers.target

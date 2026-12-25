@@ -1,0 +1,11 @@
+[Unit]
+Description=Auto-Fix Health Check Issues
+
+[Service]
+Type=oneshot
+ExecStart=${HERMES_HOME:-$HOME/.hermes}/scripts/health/auto-fix.sh
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

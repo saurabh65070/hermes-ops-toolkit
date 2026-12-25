@@ -1,0 +1,6 @@
+[Unit]
+Description=Resource Monitoring (Every 6 hours)
+[Timer]
+OnCalendar=*-*-* *:00/6:00
+[Install]
+WantedBy=timers.target

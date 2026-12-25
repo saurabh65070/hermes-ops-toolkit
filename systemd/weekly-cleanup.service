@@ -1,0 +1,6 @@
+[Unit]
+Description=Weekly Cleanup
+[Service]
+Type=oneshot
+ExecStart=/bin/bash ${HERMES_HOME:-$HOME/.hermes}/scripts/weekly-cleanup.sh
+User=ubuntu

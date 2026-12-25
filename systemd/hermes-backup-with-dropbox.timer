@@ -1,0 +1,16 @@
+[Unit]
+Description=Run Hermes auto-backup + graph rebuild
+
+[Timer]
+# Run daily at 5 AM IST (UTC+5:30)
+# 5:00 AM IST = 23:30 UTC (previous day)
+OnCalendar=23:30
+
+# Persistent so it runs even if system was off
+Persistent=true
+
+# Also run hourly as backup
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

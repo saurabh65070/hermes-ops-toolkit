@@ -1,0 +1,14 @@
+[Unit]
+Description=Resource Monitoring
+After=network.target
+
+[Service]
+Type=oneshot
+# Notify on RAM check
+ExecStart=/bin/bash ${HERMES_HOME:-$HOME/.hermes}/scripts/health-resource.sh
+User=ubuntu
+StandardOutput=append:${HERMES_HOME:-$HOME/.hermes}/logs/health-resource.log
+StandardError=append:${HERMES_HOME:-$HOME/.hermes}/logs/health-resource.log
+
+[Install]
+WantedBy=timers.target
